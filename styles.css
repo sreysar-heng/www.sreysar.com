@@ -1,0 +1,84 @@
+/* Modal styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 90%;
+}
+
+/* Button styles */
+.btn {
+    margin: 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn:hover {
+    background-color: #0056b3;
+}
+/* Profile Image Container Styles */
+#profile-image-container {
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    overflow: hidden; 
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Profile Image Styles */
+#profile-icon-img {
+    width: 100%;  
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 50%;
+}
+
+
+/* Profile Box */
+.user-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Container for Profile and other buttons */
+.icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Styling modal content */
+#logout-modal .modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Modal Button Section */
+.modal-content .btn {
+    width: 80%; 
+    margin-top: 10px;
+}

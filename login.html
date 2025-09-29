@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Bliss - Bloom Your World</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+    </style>
+    
+</head>
+<body>
+    <section>
+        <!-- Navigation Bar -->
+        <nav>
+            <div class="logo">
+                <h1>Flower<span>s</span></h1>
+            </div>
+    
+            <ul>
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#Products">Products</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#Review">Review</a></li>
+                <li><a href="#ContactUs">Contact Us</a></li>
+            </ul>
+    
+            
+<!-- Icon Container -->
+<div class="icons">
+    <!-- Wishlist Icon -->
+    <div class="icon-container" id="wishlist-container">
+        <i class="fas fa-heart" id="wishlist-icon"></i>
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="icon-container" id="cart-container">
+        <i class="fas fa-cart-shopping" id="cart-icon"></i>
+    </div>
+
+    <!-- User Icon -->
+<div class="icon-container">
+    <i class="fa fa-user" id="user-icon"></i> <!-- User Icon -->
+    <div id="user-box" class="user-box">
+        <h2>Welcome, <span id="user-name">User</span>!</h2>
+        <button class="btn" id="profile-btn">Profile</button>
+        <button class="btn" id="settings-btn">Settings</button>
+        <button class="btn" id="add-flower-btn">Add Flower</button>
+        
+        <!-- Log Out Button -->
+        <button class="btn" id="logout-btn">Log Out</button>
+    </div>
+</div>
+
+<!-- Modal for Logout Confirmation -->
+<div id="logout-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <h3>You have successfully logged out.</h3>
+        <button class="btn" id="confirm-logout-btn">Confirm</button>
+        <button class="btn" id="cancel-logout-btn">Cancel</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+       
+        const userIcon = document.getElementById("user-icon");
+        const userBox = document.getElementById("user-box");
+        const logoutBtn = document.getElementById("logout-btn");
+        const logoutModal = document.getElementById("logout-modal");
+        const confirmLogoutBtn = document.getElementById("confirm-logout-btn");
+        const cancelLogoutBtn = document.getElementById("cancel-logout-btn");
+        userIcon.addEventListener("click", () => {
+            userBox.classList.toggle("active");
+        });
+        logoutBtn.addEventListener("click", () => {
+            logoutModal.style.display = "block"; 
+        });
+        confirmLogoutBtn.addEventListener("click", () => {
+            window.location.href = "logout.html"; 
+        });
+        cancelLogoutBtn.addEventListener("click", () => {
+            logoutModal.style.display = "none"; 
+        });
+    });
+</script>
+        </nav>
+        <!-- Main Section -->
+        <div class="main" id="Home">
+            <div class="main_content">
+                <div class="main_text">
+                    <h1>Floral Bliss<br><span>Collection</span></h1>
+                    <p>
+                        Discover the beauty of nature with our exquisite flower collections. 
+                        Our arrangements bring elegance and warmth, perfect for any occasion. 
+                        Let us help you bloom your world with love and grace.
+                        Explore unique floral designs crafted to make your moments memorable. 
+                        Whether it's a celebration, a token of appreciation, or just because, 
+                        our flowers speak the language of the heart.
+                    </p>
+                </div>
+                <div class="main_image">
+                    <img src="image/bn.png" alt="Floral Collection">
+                </div>
+            </div>
+            <!-- Scroll Down Button -->
+            <div class="button">
+                <a href="#shop">SHOP NOW</a>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+        <!-- New section to scroll to -->
+        <div id="shop" class="shop-section">
+            <!-- Your shop content goes here -->
+        </div>
+    </section>
+    <script>
+        const wishlistIcon = document.getElementById('wishlist-icon');
+        const cartIcon = document.getElementById('cart-icon');
+        const userIcon = document.getElementById('user-icon');
+        
+        const wishlistInfo = document.getElementById('wishlist-info');
+        const cartInfo = document.getElementById('cart-info');
+        const userInfo = document.getElementById('user-info');
+    
+        function toggleInfo(icon, info) {
+            const infoBox = icon.querySelector('.icon-info');
+            infoBox.classList.toggle('show-info');
+        }
+    
+        wishlistIcon.addEventListener('click', () => toggleInfo(wishlistIcon, wishlistInfo));
+        cartIcon.addEventListener('click', () => toggleInfo(cartIcon, cartInfo));
+        userIcon.addEventListener('click', () => toggleInfo(userIcon, userInfo));
+    </script>
+<!--Products-->
+    <div class="Products" id="Products">
+        <h1>Our <span>Products</span></h1>
+        <div class="box">
+            <!-- Product 1 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/rose.png" alt="Rose">
+                    </div>
+                    <div class="products_text">
+                        <h2>Rose</h2>
+                        <p>A symbol of love and beauty, perfect for any occasion.</p>
+                        <h3>$10.99</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Rose', 'image/rose.png', 'A symbol of love and beauty, perfect for any occasion.', 10.99, 20)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 2 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/sunflower.png" alt="Sunflower">
+                    </div>
+                    <div class="products_text">
+                        <h2>Sunflower</h2>
+                        <p>A symbol of happiness and warmth, brightens any room.</p>
+                        <h3>$12.99</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Sunflower', 'image/sunflower.png', 'A symbol of happiness and warmth, brightens any room.', 12.99, 30)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 3 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/lily.png" alt="Lily">
+                    </div>
+                    <div class="products_text">
+                        <h2>Lily</h2>
+                        <p>Elegant and pure, a perfect flower for any bouquet.</p>
+                        <h3>$15.50</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Lily', 'image/lily.png', 'Elegant and pure, a perfect flower for any bouquet.', 15.50, 25)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 4 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/tulip.png" alt="Tulip">
+                    </div>
+                    <div class="products_text">
+                        <h2>Tulip</h2>
+                        <p>A symbol of renewal and perfect for springtime.</p>
+                        <h3>$8.75</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Tulip', 'image/tulip.png', 'A symbol of renewal and perfect for springtime.', 8.75, 18)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 5 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/orchid.png" alt="Orchid">
+                    </div>
+                    <div class="products_text">
+                        <h2>Orchid</h2>
+                        <p>A symbol of luxury and strength, with elegant petals.</p>
+                        <h3>$22.99</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Orchid', 'image/orchid.png', 'A symbol of luxury and strength, with elegant petals.', 22.99, 15)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 6 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/daisy.png" alt="Daisy">
+                    </div>
+                    <div class="products_text">
+                        <h2>Daisy</h2>
+                        <p>Fresh and cheerful, the perfect spring flower.</p>
+                        <h3>$5.99</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Daisy', 'image/daisy.png', 'Fresh and cheerful, the perfect spring flower.', 5.99, 50)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 7 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/peony.png" alt="Peony">
+                    </div>
+                    <div class="products_text">
+                        <h2>Peony</h2>
+                        <p>Luxurious and full of charm, perfect for special occasions.</p>
+                        <h3>$14.50</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Peony', 'image/peony.png', 'Luxurious and full of charm, perfect for special occasions.', 14.50, 12)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Product 8 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="small_card">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="image">
+                        <img src="image/gerbera.png" alt="Gerbera">
+                    </div>
+                    <div class="products_text">
+                        <h2>Gerbera</h2>
+                        <p>Bright and colorful, perfect for bringing joy to any room.</p>
+                        <h3>$7.99</h3>
+                        <div class="products_star">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <button class="btn" onclick="showQuickView('Gerbera', 'image/gerbera.png', 'Bright and colorful, perfect for bringing joy to any room.', 7.99, 40)">Quick View</button>
+                    </div>
+                </div>
+            </div>
+        <!-- Product 9 -->
+        <div class="card-wrapper">
+            <div class="card">
+                <div class="small_card">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="image">
+                    <img src="image/hibiscus.png" alt="Hibiscus">
+                </div>
+                <div class="products_text">
+                    <h2>Hibiscus</h2>
+                    <p>A vibrant and exotic flower, perfect for tropical-themed arrangements.</p>
+                    <h3>$18.99</h3>
+                    <div class="products_star">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <button class="btn" onclick="showQuickView('Hibiscus', 'image/hibiscus.png', 'A vibrant and exotic flower, perfect for tropical-themed arrangements.', 18.99, 10)">Quick View</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product 10 -->
+        <div class="card-wrapper">
+            <div class="card">
+                <div class="small_card">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="image">
+                    <img src="image/camellia.png" alt="Camellia">
+                </div>
+                <div class="products_text">
+                    <h2>Camellia</h2>
+                    <p>Delicate and refined, an elegant flower for sophisticated tastes.</p>
+                    <h3>$20.50</h3>
+                    <div class="products_star">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <button class="btn" onclick="showQuickView('Camellia', 'image/camellia.png', 'Delicate and refined, an elegant flower for sophisticated tastes.', 20.50, 8)">Quick View</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    
+  <!-- Quick View Modal -->
+<div id="quickViewModal" class="quickViewModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeQuickView()">&times;</span>
+        <div id="quickViewDetails"></div>
+    </div>
+</div>
+
+    <!--About-->
+    <div class="about" id="About">
+        <h1>About<span>Our Flowers</span></h1>
+        <div class="about_main">
+            <div class="about_image">
+                <div class="about_small_image">
+                    <img src="image/flower1.png" onclick="functio(this)">
+                    <img src="image/flower2.png" onclick="functio(this)">
+                    <img src="image/flower3.png" onclick="functio(this)">
+                    <img src="image/flower4.png" onclick="functio(this)">
+                </div>
+                <div class="image_contaner">
+                    <img src="image/about.png" id="imagebox">
+                </div>
+            </div>
+            <div class="about_text">
+                <p>
+                Flowers have been symbols of beauty and emotion for centuries. Our collection includes a wide variety of blooms, each chosen 
+                for its unique charm and significance. From roses symbolizing love to sunflowers that radiate happiness, each flower 
+                tells its own story. Our blooms are carefully sourced and arranged to bring joy, comfort, and beauty to every setting.
+                </p>
+            </div>
+        </div>
+        <a href="#" class="about_btn">Explore Our Flowers</a>
+        <script>
+            function functio(small){
+                var full = document.getElementById("imagebox")
+                full.src = small.src
+            }
+        </script>
+    </div>
+    <!--Review-->
+    <div class="review" id="Review">
+        <h1>Customer's<span>Flower Reviews</span></h1>
+        <div class="review_box">
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+                        <div class="profile_image">
+                            <img src="image/3.jpg">
+                        </div>
+                        <div class="name">
+                            <strong>Luna</strong>
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        The bouquet I ordered was stunning! Every flower was fresh, 
+                        vibrant, and arranged beautifully. I couldn't be happier with the purchase!
+                    </p>
+                </div>
+            </div>   
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+
+                        <div class="profile_image">
+                            <img src="image/1.jpg">
+                        </div>
+                        <div class="name">
+                            <strong>Steven</strong>
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        The flowers were lovely, though one or two didn't 
+                        last as long as I'd hoped. Still, they brought a lot of beauty to our home.
+                    </p>
+                </div>
+            </div>   
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+
+                        <div class="profile_image">
+                            <img src="image/2.jpg">
+                        </div>
+
+                        <div class="name">
+                            <strong>Alex</strong>
+
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        I loved the variety of flowers available! The colors were so 
+                        vibrant, and the fragrance was incredible. It was worth every penny.
+                    </p>
+                </div>
+            </div>   
+
+        </div>
+
+        <div class="review_box">
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+                        <div class="profile_image">
+                            <img src="image/4.jpg">
+                        </div>
+                        <div class="name">
+                            <strong>Emmy</strong>
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        Beautiful arrangements and high-quality flowers. They brought 
+                        so much joy to my home. The service was prompt and friendly too!
+                    </p>
+                </div>
+            </div>   
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+                        <div class="profile_image">
+                            <img src="image/5.jpg">
+                        </div>
+                        <div class="name">
+                            <strong>Jonh</strong>
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        I ordered a bouquet for my anniversary, and it was a hit! The flowers were stunning and fresh, and the arrangement was flawless.
+                    </p>
+                </div>
+            </div>   
+            <div class="review_card">
+                <div class="card_top">
+                    <div class="profile">
+                        <div class="profile_image">
+                            <img src="image/6.jpg">
+                        </div>
+                        <div class="name">
+                            <strong>Aruna</strong>
+                            <div class="like">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <p>
+                        Amazing service! The flowers were fresh and beautifully arranged. 
+                        They lasted for days and brought a lot of joy to the family.
+                    </p>
+                </div>
+            </div>   
+        </div>
+    </div>
+    <div class="contact_us" id="ContactUs">
+        <div class="contact_box_container">
+            <h1>Contact <span>Us</span></h1>
+            <p>If you have any questions, feel free to reach out!</p>
+            <div class="contact_info">
+                <p><i class="fa-solid fa-map-marker-alt"></i> <strong>Our Location:</strong> No.123, Chbar Ampov, Phnom Penh, Cambodia</p>
+                <p><i class="fa-solid fa-phone"></i> <strong>Call Us:</strong> +855 60 416 995 </p>
+                <p><i class="fa-solid fa-envelope"></i> <strong>Email Us:</strong> support@flowerhaven.com</p>
+                <p><i class="fa-solid fa-clock"></i> <strong>Working Hours:</strong> Mon-Fri: 9:00 AM - 6:00 PM<br>Sat-Sun: 8:00 AM - 5:00 PM</p>
+                <p><i class="fa-brands fa-facebook"></i> <strong>Follow Us:</strong> 
+                    <a href="#" target="_blank">Facebook</a>, 
+                    <a href="#" target="_blank">Twitter</a>
+                </p>
+            </div>
+            <!-- Get In Touch Form -->
+            <h2>Get In Touch</h2>
+            <form class="contact_form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div> 
+<!-- Footer -->
+<footer>
+    <div class="footer_main">
+        <!-- Contact Information Section -->
+        <div class="footer_tag">
+            <h1>Contact</h1>
+            <a href="#"><i class="fa-solid fa-house"></i>No.123, Chbar Ampov, Phnom Penh, Cambodia</a>
+            <a href="tel:+85560416995"><i class="fa-solid fa-phone"></i>+855 60 416 995</a>
+            <a href="mailto:support@flowerhaven.com"><i class="fa-solid fa-envelope"></i>support@flowerhaven.com</a>
+        </div>
+
+        <!-- Help Section -->
+        <div class="footer_tag">
+            <h1>Get Help</h1>
+            <a href="#" class="footer_link">FAQ</a>
+            <a href="#" class="footer_link">Delivery Information</a>
+            <a href="#" class="footer_link">Returns & Exchanges</a>
+            <a href="#" class="footer_link">Payment Options</a>
+        </div>
+
+        <!-- Our Gardens Section -->
+        <div class="footer_tag">
+            <h1>Our Gardens</h1>
+            <a href="#" class="footer_link">Takeo</a>
+            <a href="#" class="footer_link">Battambong</a>
+            <a href="#" class="footer_link">Phnom Penh</a>
+            <a href="#" class="footer_link">Kandal</a>
+        </div>
+
+        <!-- Follow Us Section -->
+        <div class="footer_tag">
+            <h1>Follow Us</h1>
+            <div class="social_links">
+                <a href="#" class="social_icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social_icon twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social_icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social_icon linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <div class="footer_tag">
+            <h1>Newsletter</h1>
+            <div class="newsletter_form">
+                <input type="email" placeholder="Enter your email here" required>
+                <button type="submit">Subscribe</button>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
